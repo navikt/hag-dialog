@@ -38,11 +38,9 @@ class SykmeldingHandlerTest :
                 dialogRepositoryMock,
                 dialogportenClientMock,
                 agNotifikasjonServiceMock,
-                unleashFeatureTogglesMock,
             )
         beforeTest {
             clearAllMocks()
-            every { unleashFeatureTogglesMock.skalOppretteNotifikasjoner() } returns true
         }
 
         test("skal opprette og lagre dialog med riktige data") {

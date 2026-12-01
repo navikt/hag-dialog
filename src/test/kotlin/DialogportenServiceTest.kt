@@ -11,7 +11,6 @@ import io.mockk.verify
 import no.nav.helsearbeidsgiver.database.DialogForPatch
 import no.nav.helsearbeidsgiver.database.DialogRepository
 import no.nav.helsearbeidsgiver.database.TransmissionForPatch
-import no.nav.helsearbeidsgiver.utils.UnleashFeatureToggles
 import sykepengesoeknad
 import sykmelding
 import java.util.UUID
@@ -23,7 +22,6 @@ class DialogportenServiceTest :
         }
         val dialogRepository = mockk<DialogRepository>(relaxed = true)
         val dialogportenClient = mockk<DialogportenClient>(relaxed = true)
-        val unleashFeatureToggles = mockk<UnleashFeatureToggles>(relaxed = true)
 
         test("patch") {
             // TODO: Temp: Denne testen kan slettes når vi har patchet ok!
@@ -57,7 +55,6 @@ class DialogportenServiceTest :
                     dialogRepository,
                     dialogportenClient,
                     agNotifikasjonService = mockk(relaxed = true),
-                    unleashFeatureToggles,
                 )
             val start = System.currentTimeMillis()
             service.oppdaterTransmisjonerMedFeilUrl()
@@ -71,7 +68,6 @@ class DialogportenServiceTest :
                     dialogRepository,
                     dialogportenClient,
                     agNotifikasjonService = mockk(relaxed = true),
-                    unleashFeatureToggles,
                 )
 
             service.opprettOgLagreDialog(sykmelding)
@@ -85,7 +81,6 @@ class DialogportenServiceTest :
                     dialogRepository,
                     dialogportenClient,
                     agNotifikasjonService = mockk(relaxed = true),
-                    unleashFeatureToggles,
                 )
 
             service.oppdaterDialogMedSykepengesoeknad(sykepengesoeknad)
@@ -99,7 +94,6 @@ class DialogportenServiceTest :
                     dialogRepository,
                     dialogportenClient,
                     agNotifikasjonService = mockk(relaxed = true),
-                    unleashFeatureToggles,
                 )
 
             service.oppdaterDialogMedInntektsmeldingsforespoersel(inntektsmeldingsforespoersel)
@@ -113,7 +107,6 @@ class DialogportenServiceTest :
                     dialogRepository,
                     dialogportenClient,
                     agNotifikasjonService = mockk(relaxed = true),
-                    unleashFeatureToggles,
                 )
 
             service.oppdaterDialogMedInntektsmelding(inntektsmelding_godkjent)
@@ -127,7 +120,6 @@ class DialogportenServiceTest :
                     dialogRepository,
                     dialogportenClient,
                     agNotifikasjonService = mockk(relaxed = true),
-                    unleashFeatureToggles,
                 )
 
             service.oppdaterDialogMedUtgaattForespoersel(forespoersel_utgaatt)

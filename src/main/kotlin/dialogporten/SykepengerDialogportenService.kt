@@ -25,7 +25,6 @@ import no.nav.helsearbeidsgiver.kafka.Sykepengesoeknad
 import no.nav.helsearbeidsgiver.kafka.Sykmelding
 import no.nav.helsearbeidsgiver.kafka.UtgaattInntektsmeldingForespoersel
 import no.nav.helsearbeidsgiver.notifikasjon.AgNotifikasjonService
-import no.nav.helsearbeidsgiver.utils.UnleashFeatureToggles
 import no.nav.helsearbeidsgiver.utils.log.logger
 import no.nav.helsearbeidsgiver.utils.log.sikkerLogger
 import java.time.LocalDate
@@ -36,7 +35,6 @@ class SykepengerDialogportenService(
     private val dialogRepository: DialogRepository,
     private val dialogportenClient: DialogportenClient,
     private val agNotifikasjonService: AgNotifikasjonService,
-    private val unleashFeatureToggles: UnleashFeatureToggles,
 ) {
     private val logger = logger()
     private val sykmeldingHandler =
@@ -44,14 +42,12 @@ class SykepengerDialogportenService(
             dialogRepository = dialogRepository,
             dialogportenClient = dialogportenClient,
             agNotifikasjonService = agNotifikasjonService,
-            unleashFeatureToggles = unleashFeatureToggles,
         )
     private val sykepengesoeknadHandler =
         SykepengesoeknadHandler(
             dialogRepository = dialogRepository,
             dialogportenClient = dialogportenClient,
             agNotifikasjonService = agNotifikasjonService,
-            unleashFeatureToggles = unleashFeatureToggles,
         )
     private val forespoerselHandler = ForespoerselHandler(dialogRepository, dialogportenClient)
     private val inntektsmeldingHandler = InntektsmeldingHandler(dialogRepository, dialogportenClient)
