@@ -80,7 +80,6 @@ fun startServer() {
             dialogRepository = dialogRepository,
             dialogportenClient = dialogportenClient,
             agNotifikasjonService = agNotifikasjonService,
-            unleashFeatureToggles = unleashFeatureToggles,
         )
     val fritakDialogportenService =
         FritakDialogportenService(

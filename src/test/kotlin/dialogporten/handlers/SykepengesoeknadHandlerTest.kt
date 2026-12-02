@@ -19,7 +19,6 @@ import no.nav.helsearbeidsgiver.dialogporten.LpsApiExtendedType
 import no.nav.helsearbeidsgiver.dialogporten.domene.TransmissionRequest
 import no.nav.helsearbeidsgiver.dialogporten.handlers.SykepengesoeknadHandler
 import no.nav.helsearbeidsgiver.notifikasjon.AgNotifikasjonService
-import no.nav.helsearbeidsgiver.utils.UnleashFeatureToggles
 import org.jetbrains.exposed.dao.id.EntityID
 import sykepengesoeknad
 import java.util.UUID
@@ -30,18 +29,15 @@ class SykepengesoeknadHandlerTest :
         val dialogportenClientMock = mockk<DialogportenClient>()
         val dialogRepositoryMock = mockk<DialogRepository>()
         val agNotifikasjonServiceMock = mockk<AgNotifikasjonService>(relaxed = true)
-        val unleashFeatureTogglesMock = mockk<UnleashFeatureToggles>()
         val sykepengeSoeknadhandler =
             SykepengesoeknadHandler(
                 dialogRepositoryMock,
                 dialogportenClientMock,
                 agNotifikasjonServiceMock,
-                unleashFeatureTogglesMock,
             )
 
         beforeTest {
             clearAllMocks()
-            every { unleashFeatureTogglesMock.skalOppretteNotifikasjoner() } returns true
         }
 
         test("skal oppdatere dialog med sykepengesøknad") {

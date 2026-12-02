@@ -16,7 +16,6 @@ import no.nav.helsearbeidsgiver.kafka.Sykmelding
 import no.nav.helsearbeidsgiver.kafka.getSykmeldingsPerioderString
 import no.nav.helsearbeidsgiver.kafka.lagDialogAdditionalInfo
 import no.nav.helsearbeidsgiver.notifikasjon.AgNotifikasjonService
-import no.nav.helsearbeidsgiver.utils.UnleashFeatureToggles
 import no.nav.helsearbeidsgiver.utils.log.logger
 import no.nav.helsearbeidsgiver.utils.tilNorskFormat
 import java.util.UUID
@@ -25,7 +24,6 @@ class SykmeldingHandler(
     private val dialogRepository: DialogRepository,
     private val dialogportenClient: DialogportenClient,
     private val agNotifikasjonService: AgNotifikasjonService,
-    private val unleashFeatureToggles: UnleashFeatureToggles,
 ) {
     private val logger = logger()
 
@@ -68,12 +66,10 @@ class SykmeldingHandler(
             logger.info("Opprettet dialog $dialogId for sykmelding ${sykmelding.sykmeldingId}.")
         }
 
-        if (unleashFeatureToggles.skalOppretteNotifikasjoner()) {
-            agNotifikasjonService.opprettAgNotifikasjonsJobb(
-                dokumentId = sykmelding.sykmeldingId,
-                tjeneste = Tjeneste.SYKMELDING,
-            )
-        }
+        agNotifikasjonService.opprettAgNotifikasjonsJobb(
+            dokumentId = sykmelding.sykmeldingId,
+            tjeneste = Tjeneste.SYKMELDING,
+        )
     }
 }
 

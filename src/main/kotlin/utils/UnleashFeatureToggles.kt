@@ -30,15 +30,9 @@ class UnleashFeatureToggles {
             true,
         )
 
-    fun skalOppretteNotifikasjoner(): Boolean =
-        defaultUnleash.isEnabled(
-            "opprett-notifikasjoner-fager",
-            false,
-        )
-
     fun skalOppretteVedtakTransmissions(): Boolean =
         defaultUnleash.isEnabled(
             "opprett-vedtak-transmissions",
-            false,
+            true,
         )
 }
