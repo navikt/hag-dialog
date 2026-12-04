@@ -1,8 +1,8 @@
 rootProject.name = "dialog"
 
 pluginManagement {
-    val kotlinVersion: String by settings
-    val kotlinterVersion: String by settings
+    val kotlinVersion = providers.gradleProperty("kotlinVersion").get()
+    val kotlinterVersion = providers.gradleProperty("kotlinterVersion").get()
 
     plugins {
         kotlin("jvm") version kotlinVersion
