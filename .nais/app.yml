@@ -15,12 +15,6 @@ spec:
   replicas:
     max: 1
     min: 1
-  resources:
-    requests:
-      cpu: "50m"
-      memory: "512Mi"
-    limits:
-      memory: "1024Mi"
   observability:
     logging:
       destinations:
@@ -43,15 +37,10 @@ spec:
     path: /health/is-ready
     periodSeconds: 10
     timeout: 1
-  kafka:
-    pool: nav-dev
-  image: {{image}}
   accessPolicy:
     outbound:
       external:
-        - host: platform.tt02.altinn.no
         - host: helsearbeidsgiver-unleash-api.nav.cloud.nais.io
-        - host: data.ppe.brreg.no
       rules:
         - application: notifikasjon-produsent-api
           namespace: fager
@@ -67,35 +56,18 @@ spec:
       consumes:
         - name: "digdir:dialogporten.serviceprovider"
         - name: "digdir:dialogporten.serviceprovider.changetransmissions"
-  gcp:
-    sqlInstances:
-      - type: POSTGRES_18
-        tier: db-f1-micro
-        databases:
-          - name: dialog
   envFrom:
     - secret: dialog-unleash-api-token
   env:
-    - name: ALTINN_3_BASE_URL
-      value: "https://platform.tt02.altinn.no"
     - name: SYKEPENGER_DIALOGPORTEN_RESSURS
       value: "nav_sykepenger_dialog"
     - name: FRITAK_AGP_DIALOGPORTEN_RESSURS
       value: "nav_sykepenger_fritak-arbeidsgiverperiode"
     - name: DIALOGPORTEN_SCOPE
       value: "digdir:dialogporten.serviceprovider digdir:dialogporten.serviceprovider.changetransmissions"
-    - name: NAV_ARBEIDSGIVER_API_BASEURL
-      value: "https://sykepenger-api.ekstern.dev.nav.no"
-    - name: NAV_ARBEIDSGIVER_GUI_BASEURL
-      value: "https://arbeidsgiver.ekstern.dev.nav.no"
     - name: DOKUMENT_KOBLING_KAFKA_TOPIC
       value: helsearbeidsgiver.dokument-kobling
     - name: DIALOG_KAFKA_TOPIC
       value: helsearbeidsgiver.dialog
     - name: ARBEIDSGIVER_NOTIFIKASJON_API_URL
       value: "http://notifikasjon-produsent-api.fager/api/graphql"
-    - name: ARBEIDSGIVER_NOTIFIKASJON_SCOPE
-      value: "api://dev-gcp.fager.notifikasjon-produsent-api/.default"
-    - name: BRREG_API_URL
-      value: "https://data.ppe.brreg.no/enhetsregisteret/api/underenheter"
-

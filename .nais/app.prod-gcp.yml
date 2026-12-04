@@ -1,0 +1,41 @@
+spec:
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "1024Mi"
+    limits:
+      memory: "2048Mi"
+  kafka:
+    pool: nav-prod
+  accessPolicy:
+    outbound:
+      external:
+        - host: platform.altinn.no
+        - host: data.brreg.no
+  gcp:
+    sqlInstances:
+      - type: POSTGRES_18
+        tier: db-custom-1-3840
+        diskAutoresize: true
+        databases:
+          - name: dialog
+        flags:
+          - name: "cloudsql.enable_pgaudit"
+            value: "on"
+          - name: "pgaudit.log"
+            value: "write,ddl,role"
+          - name: "pgaudit.log_parameter"
+            value: "on"
+          - name: "pgaudit.log_relation"
+            value: "on"
+  env:
+    - name: ALTINN_3_BASE_URL
+      value: "https://platform.altinn.no"
+    - name: NAV_ARBEIDSGIVER_API_BASEURL
+      value: "https://sykepenger-api.nav.no"
+    - name: NAV_ARBEIDSGIVER_GUI_BASEURL
+      value: "https://arbeidsgiver.nav.no"
+    - name: ARBEIDSGIVER_NOTIFIKASJON_SCOPE
+      value: "api://prod-gcp.fager.notifikasjon-produsent-api/.default"
+    - name: BRREG_API_URL
+      value: "https://data.brreg.no/enhetsregisteret/api/underenheter"
