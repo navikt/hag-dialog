@@ -1,15 +1,16 @@
 package no.nav.helsearbeidsgiver.database
 
-import org.jetbrains.exposed.dao.UUIDEntity
-import org.jetbrains.exposed.dao.UUIDEntityClass
-import org.jetbrains.exposed.dao.id.EntityID
-import org.jetbrains.exposed.dao.id.UUIDTable
-import org.jetbrains.exposed.sql.javatime.datetime
+import org.jetbrains.exposed.v1.core.dao.id.EntityID
+import org.jetbrains.exposed.v1.core.dao.id.java.UUIDTable
+import org.jetbrains.exposed.v1.core.java.javaUUID
+import org.jetbrains.exposed.v1.dao.java.UUIDEntity
+import org.jetbrains.exposed.v1.dao.java.UUIDEntityClass
+import org.jetbrains.exposed.v1.javatime.datetime
 import java.time.LocalDateTime
 import java.util.UUID
 
 object FritakAgpSoeknadTable : UUIDTable("fritakagp_soeknad", "dialog_id") {
-    val soeknadId = uuid("soeknad_id").uniqueIndex()
+    val soeknadId = javaUUID("soeknad_id").uniqueIndex()
     val soeknadType = enumerationByName(name = "soeknad_type", length = 50, klass = FritakAgpSoeknadType::class)
     val fnr = varchar("fnr", 11)
     val orgnr = varchar("orgnr", 9)

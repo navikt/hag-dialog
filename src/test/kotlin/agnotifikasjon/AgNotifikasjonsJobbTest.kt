@@ -13,7 +13,6 @@ import io.mockk.just
 import io.mockk.mockk
 import io.mockk.verify
 import no.nav.hag.utils.bakgrunnsjobb.Bakgrunnsjobb
-import no.nav.hag.utils.bakgrunnsjobb.BakgrunnsjobbStatus
 import no.nav.helsearbeidsgiver.arbeidsgivernotifikasjon.Tjeneste
 import no.nav.helsearbeidsgiver.notifikasjon.AgNotifikasjon
 import no.nav.helsearbeidsgiver.notifikasjon.AgNotifikasjonService
@@ -61,8 +60,6 @@ class AgNotifikasjonsJobbTest :
                 val jobb = Bakgrunnsjobb(type = AgNotifikasjonsJobb.JOB_TYPE, dataJson = data)
 
                 shouldNotThrowAny { prosesserer.prosesser(jobb) }
-
-                jobb.status shouldBe BakgrunnsjobbStatus.AVBRUTT
             }
             verify { service wasNot Called }
         }
@@ -73,7 +70,6 @@ class AgNotifikasjonsJobbTest :
 
             shouldNotThrowAny { prosesserer.prosesser(jobb) }
 
-            jobb.status shouldBe BakgrunnsjobbStatus.AVBRUTT
             verify { service wasNot Called }
         }
 

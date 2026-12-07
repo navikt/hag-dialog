@@ -1,6 +1,6 @@
 import io.kotest.matchers.shouldBe
 import no.nav.helsearbeidsgiver.helsesjekker.HelsesjekkService
-import org.jetbrains.exposed.sql.transactions.TransactionManager
+import org.jetbrains.exposed.v1.jdbc.transactions.TransactionManager
 
 class HelsesjekkServiceTest :
     FunSpecWithDb(emptyList(), { db ->

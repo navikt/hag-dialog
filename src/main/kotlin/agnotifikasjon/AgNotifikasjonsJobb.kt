@@ -3,7 +3,6 @@ package no.nav.helsearbeidsgiver.notifikasjon
 import kotlinx.coroutines.runBlocking
 import no.nav.hag.utils.bakgrunnsjobb.Bakgrunnsjobb
 import no.nav.hag.utils.bakgrunnsjobb.BakgrunnsjobbProsesserer
-import no.nav.hag.utils.bakgrunnsjobb.BakgrunnsjobbStatus
 import no.nav.helsearbeidsgiver.arbeidsgivernotifikasjon.Tjeneste
 import no.nav.helsearbeidsgiver.utils.json.fromJson
 import no.nav.helsearbeidsgiver.utils.log.logger
@@ -31,7 +30,6 @@ class AgNotifikasjonsJobb(
         val data =
             jobb.dataJson ?: run {
                 logger.error("Bakgrunnsjobb ${jobb.uuid} mangler data.")
-                jobb.status = BakgrunnsjobbStatus.AVBRUTT
                 return
             }
         val agNotifikasjon =
@@ -39,7 +37,6 @@ class AgNotifikasjonsJobb(
                 data.fromJson(AgNotifikasjon.serializer())
             } catch (e: Exception) {
                 logger.error("Bakgrunnsjobb ${jobb.uuid} har ugyldig data.", e)
-                jobb.status = BakgrunnsjobbStatus.AVBRUTT
                 return
             }
 
@@ -60,7 +57,6 @@ class AgNotifikasjonsJobb(
                     logger.error(
                         "Bakgrunnsjobb ${jobb.uuid} av type ${jobb.type} har ukjent tjeneste ${agNotifikasjon.tjeneste}.",
                     )
-                    jobb.status = BakgrunnsjobbStatus.AVBRUTT
                     return
                 }
             }
