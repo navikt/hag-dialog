@@ -8,7 +8,7 @@ import no.nav.helsearbeidsgiver.dialogporten.SykepengerDialogportenService
 import no.nav.helsearbeidsgiver.metrikk.oppdaterMetrikkForAntallSykmeldingerMedStatusMottatt
 import no.nav.helsearbeidsgiver.utils.UnleashFeatureToggles
 import no.nav.helsearbeidsgiver.utils.log.sikkerLogger
-import java.time.Duration
+import kotlin.time.Duration.Companion.seconds
 import no.nav.helsearbeidsgiver.kafka.Sykmelding as SykmeldingGammel
 import no.nav.helsearbeidsgiver.kafka.Sykmeldingsperiode as SykmeldingSperiodeGammel
 
@@ -16,7 +16,7 @@ class SykmeldingJobb(
     private val dokumentkoblingRepository: DokumentkoblingRepository,
     private val sykepengerDialogportenService: SykepengerDialogportenService,
     private val unleashFeatureToggles: UnleashFeatureToggles,
-) : RecurringJob(CoroutineScope(Dispatchers.IO), Duration.ofSeconds(30).toMillis()) {
+) : RecurringJob(30.seconds, CoroutineScope(Dispatchers.IO)) {
     override fun doJob() {
         if (!unleashFeatureToggles.skalOppretteDialoger()) {
             logger.warn("Oppretter ikke dialoger for sykmeldinger da det er deaktivert i Unleash.")

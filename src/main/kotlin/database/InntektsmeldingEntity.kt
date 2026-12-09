@@ -2,17 +2,18 @@ package no.nav.helsearbeidsgiver.database
 
 import dokumentkobling.InnsendingType
 import dokumentkobling.Status
-import org.jetbrains.exposed.dao.UUIDEntity
-import org.jetbrains.exposed.dao.UUIDEntityClass
-import org.jetbrains.exposed.dao.id.EntityID
-import org.jetbrains.exposed.dao.id.UUIDTable
-import org.jetbrains.exposed.sql.javatime.datetime
+import org.jetbrains.exposed.v1.core.dao.id.EntityID
+import org.jetbrains.exposed.v1.core.dao.id.java.UUIDTable
+import org.jetbrains.exposed.v1.core.java.javaUUID
+import org.jetbrains.exposed.v1.dao.java.UUIDEntity
+import org.jetbrains.exposed.v1.dao.java.UUIDEntityClass
+import org.jetbrains.exposed.v1.javatime.datetime
 import java.time.LocalDateTime
 import java.util.UUID
 
 object InntektsmeldingTable : UUIDTable(name = "inntektsmelding", columnName = "id") {
-    val forespoerselId = uuid("forespoersel_id")
-    val vedtaksperiodeId = uuid("vedtaksperiode_id")
+    val forespoerselId = javaUUID("forespoersel_id")
+    val vedtaksperiodeId = javaUUID("vedtaksperiode_id")
     val status = enumerationByName(name = "status", length = 50, klass = Status::class)
     val inntektsmeldingStatus = enumerationByName(name = "inntektsmelding_status", length = 50, klass = InntektsmeldingStatus::class)
     val innsendingType = enumerationByName(name = "innsending_type", length = 50, klass = InnsendingType::class)

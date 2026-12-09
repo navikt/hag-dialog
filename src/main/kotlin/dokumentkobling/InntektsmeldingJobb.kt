@@ -13,14 +13,14 @@ import no.nav.helsearbeidsgiver.metrikk.oppdaterMetrikkForAntallInntektsmeldinge
 import no.nav.helsearbeidsgiver.utils.UnleashFeatureToggles
 import no.nav.helsearbeidsgiver.utils.log.sikkerLogger
 import no.nav.helsearbeidsgiver.utils.wrapper.Orgnr
-import java.time.Duration
 import java.util.UUID
+import kotlin.time.Duration.Companion.seconds
 
 class InntektsmeldingJobb(
     private val dokumentkoblingService: DokumentkoblingService,
     private val sykepengerDialogportenService: SykepengerDialogportenService,
     private val unleashFeatureToggles: UnleashFeatureToggles,
-) : RecurringJob(CoroutineScope(Dispatchers.IO), Duration.ofSeconds(30).toMillis()) {
+) : RecurringJob(30.seconds, CoroutineScope(Dispatchers.IO)) {
     override fun doJob() {
         if (!unleashFeatureToggles.skalOppretteDialoger()) {
             logger.warn("Oppretter ikke dialoger for inntektsmeldinger da det er deaktivert i Unleash.")

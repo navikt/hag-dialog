@@ -8,17 +8,18 @@ import no.nav.helsearbeidsgiver.kafka.GravidKravSlettet
 import no.nav.helsearbeidsgiver.kafka.KroniskKravEndret
 import no.nav.helsearbeidsgiver.kafka.KroniskKravOpprettet
 import no.nav.helsearbeidsgiver.kafka.KroniskKravSlettet
-import org.jetbrains.exposed.dao.UUIDEntity
-import org.jetbrains.exposed.dao.UUIDEntityClass
-import org.jetbrains.exposed.dao.id.EntityID
-import org.jetbrains.exposed.dao.id.UUIDTable
-import org.jetbrains.exposed.sql.javatime.datetime
+import org.jetbrains.exposed.v1.core.dao.id.EntityID
+import org.jetbrains.exposed.v1.core.dao.id.java.UUIDTable
+import org.jetbrains.exposed.v1.core.java.javaUUID
+import org.jetbrains.exposed.v1.dao.java.UUIDEntity
+import org.jetbrains.exposed.v1.dao.java.UUIDEntityClass
+import org.jetbrains.exposed.v1.javatime.datetime
 import java.time.LocalDateTime
 import java.util.UUID
 
 object FritakAgpKravTable : UUIDTable("fritakagp_krav", "transmission_id") {
-    val dialogId = uuid("dialog_id")
-    val kravId = uuid("krav_id")
+    val dialogId = javaUUID("dialog_id")
+    val kravId = javaUUID("krav_id")
     val kravType = enumerationByName<FritakAgpType>("krav_type", 50)
     val fnr = varchar("fnr", 11)
     val orgnr = varchar("orgnr", 9)

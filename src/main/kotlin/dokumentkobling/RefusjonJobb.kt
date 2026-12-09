@@ -10,15 +10,15 @@ import no.nav.helsearbeidsgiver.metrikk.oppdaterMetrikkForAntallRefusjonMedStatu
 import no.nav.helsearbeidsgiver.utils.UnleashFeatureToggles
 import no.nav.helsearbeidsgiver.utils.log.sikkerLogger
 import no.nav.helsearbeidsgiver.utils.wrapper.Orgnr
-import java.time.Duration
 import java.time.LocalDate
 import java.util.UUID
+import kotlin.time.Duration.Companion.seconds
 
 class RefusjonJobb(
     private val dokumentkoblingRepository: DokumentkoblingRepository,
     private val sykepengerDialogportenService: SykepengerDialogportenService,
     private val unleashFeatureToggles: UnleashFeatureToggles,
-) : RecurringJob(CoroutineScope(Dispatchers.IO), Duration.ofSeconds(30).toMillis()) {
+) : RecurringJob(30.seconds, CoroutineScope(Dispatchers.IO)) {
     override fun doJob() {
         if (!unleashFeatureToggles.skalOppretteVedtakTransmissions()) {
             logger.warn("Oppretter ikke transmissions for refusjon siden det er deaktivert i Unleash.")

@@ -10,13 +10,13 @@ import no.nav.helsearbeidsgiver.dialogporten.SykepengerDialogportenService
 import no.nav.helsearbeidsgiver.metrikk.oppdaterMetrikkForAntallForespoerslerMedStatusMottatt
 import no.nav.helsearbeidsgiver.utils.UnleashFeatureToggles
 import no.nav.helsearbeidsgiver.utils.log.sikkerLogger
-import java.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 class ForespoerselJobb(
     private val dokumentkoblingService: DokumentkoblingService,
     private val sykepengerDialogportenService: SykepengerDialogportenService,
     private val unleashFeatureToggles: UnleashFeatureToggles,
-) : RecurringJob(CoroutineScope(Dispatchers.IO), Duration.ofSeconds(30).toMillis()) {
+) : RecurringJob(30.seconds, CoroutineScope(Dispatchers.IO)) {
     override fun doJob() {
         if (!unleashFeatureToggles.skalOppretteDialoger()) {
             logger.warn("Oppretter ikke dialoger for forespørsler da det er deaktivert i Unleash.")

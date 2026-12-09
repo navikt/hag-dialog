@@ -1,19 +1,20 @@
 package no.nav.helsearbeidsgiver.database
 
 import dokumentkobling.Status
-import org.jetbrains.exposed.dao.UUIDEntity
-import org.jetbrains.exposed.dao.UUIDEntityClass
-import org.jetbrains.exposed.dao.id.EntityID
-import org.jetbrains.exposed.dao.id.UUIDTable
-import org.jetbrains.exposed.sql.javatime.datetime
+import org.jetbrains.exposed.v1.core.dao.id.EntityID
+import org.jetbrains.exposed.v1.core.dao.id.java.UUIDTable
+import org.jetbrains.exposed.v1.core.java.javaUUID
+import org.jetbrains.exposed.v1.dao.java.UUIDEntity
+import org.jetbrains.exposed.v1.dao.java.UUIDEntityClass
+import org.jetbrains.exposed.v1.javatime.datetime
 import java.time.LocalDateTime
 import java.util.UUID
 
 object SykepengesoeknadTable : UUIDTable(name = "sykepengesoeknad", columnName = "soeknad_id") {
     val soeknadId get() = id
-    val sykmeldingId = uuid("sykmelding_id")
+    val sykmeldingId = javaUUID("sykmelding_id")
     val orgnr = varchar("orgnr", 9)
-    val korrigerer = uuid("korrigerer").nullable()
+    val korrigerer = javaUUID("korrigerer").nullable()
     val status = enumerationByName(name = "status", length = 50, klass = Status::class)
     val opprettet = datetime("opprettet").clientDefault { LocalDateTime.now() }
 }
