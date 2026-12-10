@@ -1,6 +1,5 @@
 package agnotifikasjon
 
-import io.kotest.assertions.throwables.shouldNotThrowAny
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
@@ -13,6 +12,7 @@ import io.mockk.just
 import io.mockk.mockk
 import io.mockk.verify
 import no.nav.hag.utils.bakgrunnsjobb.Bakgrunnsjobb
+import no.nav.hag.utils.bakgrunnsjobb.exception.AvbrytJobbException
 import no.nav.helsearbeidsgiver.arbeidsgivernotifikasjon.Tjeneste
 import no.nav.helsearbeidsgiver.notifikasjon.AgNotifikasjon
 import no.nav.helsearbeidsgiver.notifikasjon.AgNotifikasjonService
@@ -59,7 +59,7 @@ class AgNotifikasjonsJobbTest :
             listOf(null, "ugyldig".toJson()).forEach { data ->
                 val jobb = Bakgrunnsjobb(type = AgNotifikasjonsJobb.JOB_TYPE, dataJson = data)
 
-                shouldNotThrowAny { prosesserer.prosesser(jobb) }
+                shouldThrow<AvbrytJobbException> { prosesserer.prosesser(jobb) }
             }
             verify { service wasNot Called }
         }
@@ -68,7 +68,7 @@ class AgNotifikasjonsJobbTest :
             val tjeneste = Tjeneste.entries.first { it != Tjeneste.SYKMELDING && it != Tjeneste.SOEKNAD }
             val jobb = jobb(tjeneste)
 
-            shouldNotThrowAny { prosesserer.prosesser(jobb) }
+            shouldThrow<AvbrytJobbException> { prosesserer.prosesser(jobb) }
 
             verify { service wasNot Called }
         }

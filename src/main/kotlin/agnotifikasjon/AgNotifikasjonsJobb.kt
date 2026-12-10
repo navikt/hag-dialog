@@ -3,6 +3,7 @@ package no.nav.helsearbeidsgiver.notifikasjon
 import kotlinx.coroutines.runBlocking
 import no.nav.hag.utils.bakgrunnsjobb.Bakgrunnsjobb
 import no.nav.hag.utils.bakgrunnsjobb.BakgrunnsjobbProsesserer
+import no.nav.hag.utils.bakgrunnsjobb.exception.AvbrytJobbException
 import no.nav.helsearbeidsgiver.arbeidsgivernotifikasjon.Tjeneste
 import no.nav.helsearbeidsgiver.utils.json.fromJson
 import no.nav.helsearbeidsgiver.utils.log.logger
@@ -30,14 +31,14 @@ class AgNotifikasjonsJobb(
         val data =
             jobb.dataJson ?: run {
                 logger.error("Bakgrunnsjobb ${jobb.uuid} mangler data.")
-                return
+                throw AvbrytJobbException("Bakgrunnsjobb ${jobb.uuid} mangler data.")
             }
         val agNotifikasjon =
             try {
                 data.fromJson(AgNotifikasjon.serializer())
             } catch (e: Exception) {
                 logger.error("Bakgrunnsjobb ${jobb.uuid} har ugyldig data.", e)
-                return
+                throw AvbrytJobbException("Bakgrunnsjobb ${jobb.uuid} har ugyldig data.")
             }
 
         logger.info(
@@ -54,12 +55,13 @@ class AgNotifikasjonsJobb(
                 }
 
                 else -> {
-                    logger.error(
-                        "Bakgrunnsjobb ${jobb.uuid} av type ${jobb.type} har ukjent tjeneste ${agNotifikasjon.tjeneste}.",
-                    )
-                    return
+                    val melding = "Bakgrunnsjobb ${jobb.uuid} av type ${jobb.type} har ukjent tjeneste ${agNotifikasjon.tjeneste}."
+                    logger.error(melding)
+                    throw AvbrytJobbException(melding)
                 }
             }
+        } catch (e: AvbrytJobbException) {
+            throw e
         } catch (e: DokumentIkkeFunnetException) {
             logger.warn("${e.message} Prøver igjen senere.")
             throw e
