@@ -19,10 +19,9 @@ import no.nav.helsearbeidsgiver.dialogporten.DialogportenClientException
 import no.nav.helsearbeidsgiver.dialogporten.LpsApiExtendedType
 import no.nav.helsearbeidsgiver.dialogporten.domene.CreateDialogRequest
 import no.nav.helsearbeidsgiver.dialogporten.handlers.SykmeldingHandler
-import no.nav.helsearbeidsgiver.kafka.getSykmeldingsPerioderString
+import no.nav.helsearbeidsgiver.kafka.tilOppsummertPeriode
 import no.nav.helsearbeidsgiver.notifikasjon.AgNotifikasjonService
-import no.nav.helsearbeidsgiver.utils.UnleashFeatureToggles
-import no.nav.helsearbeidsgiver.utils.tilNorskFormat
+import no.nav.helsearbeidsgiver.utils.date.tilNorskFormat
 import org.junit.jupiter.api.assertThrows
 import sykmelding
 import java.util.UUID
@@ -32,7 +31,6 @@ class SykmeldingHandlerTest :
         val dialogportenClientMock = mockk<DialogportenClient>()
         val dialogRepositoryMock = mockk<DialogRepository>()
         val agNotifikasjonServiceMock = mockk<AgNotifikasjonService>(relaxed = true)
-        val unleashFeatureTogglesMock = mockk<UnleashFeatureToggles>()
         val sykmeldingHandler =
             SykmeldingHandler(
                 dialogRepositoryMock,
@@ -61,7 +59,7 @@ class SykmeldingHandlerTest :
             capturedRequest.orgnr shouldBe sykmelding.orgnr
             capturedRequest.externalReference shouldBe sykmelding.sykmeldingId.toString()
             capturedRequest.title shouldBe "Sykepenger for ${sykmelding.fulltNavn} (f. ${sykmelding.foedselsdato.tilNorskFormat()})"
-            capturedRequest.summary shouldBe sykmelding.sykmeldingsperioder.getSykmeldingsPerioderString()
+            capturedRequest.summary shouldBe sykmelding.sykmeldingsperioder.tilOppsummertPeriode()
             capturedRequest.isApiOnly shouldBe false
 
             val transmissionId = capturedRequest.transmissions.single().id

@@ -13,11 +13,11 @@ import no.nav.helsearbeidsgiver.dialogporten.domene.createApiAttachment
 import no.nav.helsearbeidsgiver.dialogporten.domene.createGuiAttachment
 import no.nav.helsearbeidsgiver.dialogporten.domene.toTransmission
 import no.nav.helsearbeidsgiver.kafka.Sykmelding
-import no.nav.helsearbeidsgiver.kafka.getSykmeldingsPerioderString
 import no.nav.helsearbeidsgiver.kafka.lagDialogAdditionalInfo
+import no.nav.helsearbeidsgiver.kafka.tilOppsummertPeriode
 import no.nav.helsearbeidsgiver.notifikasjon.AgNotifikasjonService
+import no.nav.helsearbeidsgiver.utils.date.tilNorskFormat
 import no.nav.helsearbeidsgiver.utils.log.logger
-import no.nav.helsearbeidsgiver.utils.tilNorskFormat
 import java.util.UUID
 
 class SykmeldingHandler(
@@ -45,8 +45,7 @@ class SykmeldingHandler(
                             idempotentKey = sykmelding.sykmeldingId.toString(),
                             title =
                                 "Sykepenger for ${sykmelding.fulltNavn} (f. ${sykmelding.foedselsdato.tilNorskFormat()})",
-                            summary =
-                                sykmelding.sykmeldingsperioder.getSykmeldingsPerioderString(),
+                            summary = sykmelding.sykmeldingsperioder.tilOppsummertPeriode(),
                             additionalInfo = lagDialogAdditionalInfo(),
                             transmissions = listOf(transmission),
                             isApiOnly = false,

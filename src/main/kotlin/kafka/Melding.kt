@@ -5,9 +5,9 @@ package no.nav.helsearbeidsgiver.kafka
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.UseSerializers
+import no.nav.helsearbeidsgiver.utils.date.tilNorskFormat
 import no.nav.helsearbeidsgiver.utils.json.serializer.LocalDateSerializer
 import no.nav.helsearbeidsgiver.utils.json.serializer.UuidSerializer
-import no.nav.helsearbeidsgiver.utils.tilNorskFormat
 import no.nav.helsearbeidsgiver.utils.wrapper.Orgnr
 import java.time.LocalDate
 import java.util.UUID
@@ -90,16 +90,23 @@ data class Inntektsmelding(
     }
 }
 
-fun List<Sykmeldingsperiode>.getSykmeldingsPerioderString(): String =
-    when (size) {
+fun List<Sykmeldingsperiode>.tilOppsummertPeriode(): String {
+    val fom = minOfOrNull { it.fom }?.tilNorskFormat()
+    val tom = maxOfOrNull { it.tom }?.tilNorskFormat()
+    val ellipse = "(…)".takeIf { size > 1 }
+
+    val periode = listOfNotNull(fom, ellipse, tom).joinToString(separator = " – ")
+
+    return when (size) {
         1 -> {
-            "Gjelder sykmeldingsperiode ${first().fom.tilNorskFormat()} – ${first().tom.tilNorskFormat()}"
+            "Gjelder sykmeldingsperiode $periode"
         }
 
         else -> {
-            "Gjelder sykmeldingsperioder ${first().fom.tilNorskFormat()} – (...) – ${last().tom.tilNorskFormat()}"
+            "Gjelder sykmeldingsperioder $periode"
         }
     }
+}
 
 fun lagDialogAdditionalInfo(): String =
     """

@@ -10,5 +10,3 @@ import kotlin.uuid.toJavaUuid
 
 @OptIn(ExperimentalUuidApi::class)
 internal fun nyUuidv7(): UUID = Uuid.generateV7().toJavaUuid()
-
-fun UUID.erUuidv7(): Boolean = version() == 7
