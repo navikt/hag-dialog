@@ -9,11 +9,11 @@ import no.nav.helsearbeidsgiver.arbeidsgivernotifikasjon.Tjeneste
 import no.nav.helsearbeidsgiver.arbeidsgivernotifkasjon.graphql.generated.enums.SaksStatus
 import no.nav.helsearbeidsgiver.brreg.BrregClient
 import no.nav.helsearbeidsgiver.database.DokumentkoblingRepository
-import no.nav.helsearbeidsgiver.kafka.getSykmeldingsPerioderString
+import no.nav.helsearbeidsgiver.kafka.tilOppsummertPeriode
+import no.nav.helsearbeidsgiver.utils.date.tilNorskFormat
 import no.nav.helsearbeidsgiver.utils.json.toJson
 import no.nav.helsearbeidsgiver.utils.log.logger
 import no.nav.helsearbeidsgiver.utils.log.sikkerLogger
-import no.nav.helsearbeidsgiver.utils.tilNorskFormat
 import java.util.UUID
 import kotlin.time.Duration.Companion.days
 import no.nav.helsearbeidsgiver.kafka.Sykmeldingsperiode as SykmeldingsperiodeKafka
@@ -73,7 +73,7 @@ class AgNotifikasjonService(
             tilleggsinfo =
                 sykmelding.sykmeldingsperioder
                     .map { SykmeldingsperiodeKafka(it.fom, it.tom) }
-                    .getSykmeldingsPerioderString(),
+                    .tilOppsummertPeriode(),
         )
 
         opprettBeskjed(
